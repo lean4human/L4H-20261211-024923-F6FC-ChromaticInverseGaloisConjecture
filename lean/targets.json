@@ -26,14 +26,13 @@
       },
       "source": {
         "authors": [
-          "P. J. Cameron",
-          "K. Morgan"
+          "P. J. Cameron"
         ],
-        "locator": "Problem 3 in Morgan’s article, as cited in Section 1 on page 2 of Cosme-Álvarez and Zenteno’s preprint. The following page states the universal conjecture explicitly and attributes it to Cameron and Morgan.",
+        "locator": "Section 6, page 295, Problem 3 in Morgan’s 2012 article, citing Cameron and Morgan’s Conjecture 4. See Section 1, pages 2 and 3, of the 2026 preprint for the explicit all-finite-groups formulation.",
         "path": "README.md",
-        "prior_credit": "K. Morgan published the question as Problem 3 in 2012. Cosme-Álvarez and Zenteno credit P. J. Cameron and K. Morgan with the conjecture.",
-        "revision": "0329da2316f24f5bb144efcff649c47c00f8eb5b",
-        "sha256": "313f2918a08bc47696e7e6b3076c94815a64f791a86e65830e0bc9336c63afbe"
+        "prior_credit": "Morgan’s 2012 paper names P. J. Cameron as the proposer of Problem 3 and cites Conjecture 4 of a work by Cameron and Morgan. Cosme-Álvarez and Zenteno credit both authors with the explicit finite-group formulation in their 2026 preprint and prove connected realizations for certain families.",
+        "revision": "2ead9d2771fccdb05a3093ecef87b6381933ad00",
+        "sha256": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782"
       },
       "state": "preparing",
       "target_digest": "27a1642a540d5a43d8776c4a0b6dc6a892ab8203b9c04d1b93e70b9dd59bd2b1"
