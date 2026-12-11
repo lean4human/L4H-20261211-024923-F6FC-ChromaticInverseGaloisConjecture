@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every finite group $\\Gamma$ occur as the Galois group over $\\mathbb{Q}$ of the chromatic polynomial $P_G(X)$ of some finite simple graph $G$?",
+      "id": "finite-group-and-graph",
+      "lean_fragment": "∀ (Γ : Type) [Group Γ] [Finite Γ],\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (P : Polynomial ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $q$, a proper $q$-coloring of $G$ is a map $c\\colon V(G)\\to\\{1,\\ldots,q\\}$ such that $c(u)\\ne c(v)$ whenever $u$ and $v$ are adjacent.",
+      "id": "proper-colorings",
+      "lean_fragment": "(Nat.card {c : Fin n → Fin q //\n            ∀ u v : Fin n, G.Adj u v → c u ≠ c v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic polynomial $P_G(X)\\in\\mathbb{Z}[X]$ is characterized by the condition that $P_G(q)$ counts these maps for every positive integer $q$.",
+      "id": "chromatic-polynomial-count",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (P : Polynomial ℤ),\n      (∀ (q : ℕ), 0 < q →\n        P.eval (q : ℤ) =\n          (Nat.card {c : Fin n → Fin q //\n            ∀ u v : Fin n, G.Adj u v → c u ≠ c v} : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_G$ be the splitting field over $\\mathbb{Q}$ of the entire polynomial $P_G(X)$.",
+      "id": "rational-splitting-field",
+      "lean_fragment": "(P.map (algebraMap ℤ ℚ)).Gal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, for every such $\\Gamma$, is there a graph $G$ with $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\Gamma$?",
+      "id": "whole-galois-realization",
+      "lean_fragment": "Nonempty ((P.map (algebraMap ℤ ℚ)).Gal ≃* Γ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ead9d2771fccdb05a3093ecef87b6381933ad00",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes a graph and one integer polynomial for each finite group. The polynomial must count proper colorings at every positive integer, and the splitting field of the whole polynomial over the rational numbers must have Galois group isomorphic to the given group.",
+      "credit": "Kerri Morgan records Problem 3 as a question posed by P. J. Cameron and cites Conjecture 4 of their joint manuscript. José Luis Cosme-Álvarez and Adrián Zenteno state the explicit all-finite-groups formulation in their 2026 preprint, credit Cameron and Morgan, and establish realizations for particular group families.",
+      "motivation": "The chromatic inverse Galois conjecture asks whether every finite group occurs over the rational numbers when the polynomial must count proper colorings of a finite simple graph.",
+      "statement": "Does every finite group $\\Gamma$ occur as the Galois group over $\\mathbb{Q}$ of the chromatic polynomial $P_G(X)$ of some finite simple graph $G$? In other words, for every such $\\Gamma$, is there a graph $G$ with $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\Gamma$?",
+      "title": "The chromatic inverse Galois conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 陈述对每个有限群选取一个有限简单图及其整系数多项式，要求该多项式在每个正整数处取值为正常着色的个数，并要求整个多项式的有理数域分裂域的伽罗瓦群与给定群同构。",
+      "credit": "凯莉·摩根在原刊问题三中注明提问者是彼得·卡梅伦，并引用两人合著稿的猜想四。科斯梅-阿尔瓦雷斯与森特诺在二〇二六年预印本中明确写出任意有限群的表述，归功于卡梅伦和摩根，并证明了特定群族可以实现。",
+      "motivation": "色多项式的逆伽罗瓦猜想询问，当多项式必须计数有限简单图的正常着色时，是否仍能在有理数域上实现任意有限群。",
+      "statement": "对每个有限群 $\\Gamma$，是否都存在一个有限简单图 $G$，使其色多项式 $P_G(X)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于 $\\Gamma$？也就是说，是否总能选取 $G$ 使得 $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\Gamma$？",
+      "title": "色多项式的逆伽罗瓦猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024923-F6FC-ChromaticInverseGaloisConjecture",
+  "review_scope": {
+    "boundary_cases": "A one-vertex graph realizes the trivial group. The empty graph is allowed by the finite simple graph definition and has constant chromatic polynomial one. The connected formulation includes the trivial group using a one-vertex graph.",
+    "correspondence": {
+      "conclusion": "For every input group there is a graph whose entire chromatic polynomial has splitting-field Galois group over the rational numbers isomorphic to that input group.",
+      "correspondence": "Numbered vertices and colors give the same coloring counts as the paper’s label sets. The integer counting polynomial is mapped to the rationals. Its polynomial Galois group and a multiplicative equivalence express the splitting-field group and the desired isomorphism.",
+      "definitions": "A proper coloring assigns different colors to adjacent vertices. The integer chromatic polynomial gives the number of such maps at each positive integer. Its Galois group consists of the automorphisms of its splitting field that fix the rational numbers.",
+      "hypotheses": "The input is an arbitrary finite group. The witness is a finite simple graph, and the polynomial must meet the coloring count at every positive natural number.",
+      "reviewer": "site-review-3ahTvZpJhFNmupAY2L7s_VbuZMY0YdH8TJDXPusUfsQ",
+      "scope": "The target formalizes the affirmative answer for the explicit finite-group formulation of 2026. Morgan records the earlier wording “For every Galois group”. Proposition 3.1 relates the finite simple graph and connected graph formulations.",
+      "source_statement": "Morgan’s 2012 Problem 3 records the original question and names Cameron. Section 1, pages 2 and 3, of the 2026 preprint explicitly asks about all finite groups for chromatic polynomials of finite simple graphs and credits Cameron and Morgan."
+    },
+    "dependencies": "Mathlib supplies finite groups, simple graphs, finite cardinality, integer polynomial evaluation, the coefficient map to the rationals and the polynomial Galois group. Proposition 3.1 compares formulations.",
+    "domains": "The group input ranges over finite groups. The witnesses use a finite vertex index type and an integer polynomial, with a finite color index type and rational base field used for the two conditions.",
+    "nonvacuity": "At any positive color count at least as large as the number of vertices, an injective coloring exists. Thus the witness polynomial is nonzero. Its values at all positive integers determine it uniquely.",
+    "preparer": "site-publication-2ead9d2771fccdb05a3093ecef87b6381933ad00",
+    "reviewer": "site-review-3ahTvZpJhFNmupAY2L7s_VbuZMY0YdH8TJDXPusUfsQ",
+    "source_sha256": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782",
+    "target_digest": "27a1642a540d5a43d8776c4a0b6dc6a892ab8203b9c04d1b93e70b9dd59bd2b1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. J. Cameron"
+    ],
+    "locator": "Section 6, page 295, Problem 3 in Morgan’s 2012 article, citing Cameron and Morgan’s Conjecture 4. See Section 1, pages 2 and 3, of the 2026 preprint for the explicit all-finite-groups formulation.",
+    "path": "README.md",
+    "prior_credit": "Morgan’s 2012 paper names P. J. Cameron as the proposer of Problem 3 and cites Conjecture 4 of a work by Cameron and Morgan. Cosme-Álvarez and Zenteno credit both authors with the explicit finite-group formulation in their 2026 preprint and prove connected realizations for certain families.",
+    "revision": "2ead9d2771fccdb05a3093ecef87b6381933ad00",
+    "sha256": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782"
+  },
+  "source_digest": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782",
+  "sources": {
+    "README.md": {
+      "sha256": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Γ : Type) [Group Γ] [Finite Γ],\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (P : Polynomial ℤ),\n      (∀ (q : ℕ), 0 < q →\n        P.eval (q : ℤ) =\n          (Nat.card {c : Fin n → Fin q //\n            ∀ u v : Fin n, G.Adj u v → c u ≠ c v} : ℤ)) ∧\n      Nonempty ((P.map (algebraMap ℤ ℚ)).Gal ≃* Γ)\n",
+    "state": "preparing",
+    "target_digest": "27a1642a540d5a43d8776c4a0b6dc6a892ab8203b9c04d1b93e70b9dd59bd2b1"
+  },
+  "target_id": "proposition"
+}

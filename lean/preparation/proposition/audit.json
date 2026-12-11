@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group binder includes the trivial group, which a one-vertex graph realizes. The vertex count permits zero and every positive natural number.",
+      "clause": "finite-group-and-graph",
+      "conclusion": "The positive direction asks for the existence of a chromatic realization for every input group, with the required isomorphism stated in the final conjunct.",
+      "definitions": "A finite group is supplied by the typeclass assumptions. A simple graph on a finite index type is an undirected graph with no loops or multiple edges.",
+      "dependencies": "Mathlib provides the group, finiteness, simple graph and polynomial types appearing in these binders.",
+      "hypotheses": "The source requires finite groups and finite simple graphs. Relabeling any finite vertex set by consecutive indices preserves adjacency and proper colorings.",
+      "nonvacuity": "All finite groups have representatives among the types in the universal quantifier. No prior realization of a group over the rationals is required.",
+      "quantifiers": "The universal choice of a finite group precedes the existence of a vertex count, a graph and its polynomial. The witnesses can depend on the group.",
+      "scope_and_credit": "Morgan’s Problem 3 names Cameron and says “For every Galois group”. The 2026 preprint credits Cameron and Morgan for the explicit all-finite-groups formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one color an edgeless graph contributes one coloring and a graph with an edge contributes zero. The empty graph has one coloring at every positive color count.",
+      "clause": "proper-colorings",
+      "conclusion": "The finite subtype contains exactly the proper colorings that are counted on the right side of the polynomial evaluation equality.",
+      "definitions": "Labels starting at one are in bijection with the equally large finite index type. The adjacency premise requires different assigned colors at each edge.",
+      "dependencies": "The construction uses Mathlib’s finite index types, simple graph adjacency, subtypes and natural cardinality.",
+      "hypotheses": "The counting clause restricts the number of available colors to positive integers and uses the same graph throughout.",
+      "nonvacuity": "The subtype is finite because it is a subtype of maps between finite types. At least as many colors as vertices allow an injective proper coloring.",
+      "quantifiers": "For each positive color count the counted objects are total maps. The condition on a map is universal over pairs of adjacent vertices.",
+      "scope_and_credit": "Section 3 of the 2026 preprint gives this definition. Morgan’s introduction describes the same proper coloring counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive evaluations determine the polynomial, including when small color counts give zero and when the empty graph yields the constant one.",
+      "clause": "chromatic-polynomial-count",
+      "conclusion": "Equality to the proper coloring count characterizes the integer chromatic polynomial used in the final Galois condition.",
+      "definitions": "The color count is cast to the integer coefficient ring for evaluation. The natural number of proper colorings is cast to the integers for equality.",
+      "dependencies": "The expression uses Mathlib evaluation and natural-to-integer casts. Section 3 supplies the existence and characterization of the chromatic polynomial.",
+      "hypotheses": "The evaluation condition is imposed for all positive natural numbers and refers to the fixed graph and polynomial.",
+      "nonvacuity": "Injective colorings exist for sufficiently many positive colors, and agreement at every positive integer gives uniqueness over the integers.",
+      "quantifiers": "A single polynomial is chosen with the graph, before the universal quantifier over positive color counts.",
+      "scope_and_credit": "The counting characterization comes from the opening of Section 3 of the 2026 preprint and addresses the chromatic polynomial throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots do not alter the splitting field. Completely split and nonzero constant polynomials yield the trivial extension.",
+      "clause": "rational-splitting-field",
+      "conclusion": "The splitting field in the manuscript is implicit in the polynomial Galois group of the witness after mapping its coefficients to the rationals.",
+      "definitions": "The coefficient map gives a rational polynomial. Its polynomial Galois group is the group of automorphisms of its splitting field fixing the rationals.",
+      "dependencies": "This uses the canonical algebra map from the integers, the Mathlib polynomial coefficient map, and the Galois group of the resulting polynomial.",
+      "hypotheses": "The field construction uses the whole polynomial satisfying the count property, with rational base field.",
+      "nonvacuity": "The coloring count excludes the zero polynomial. Every such rational polynomial has a splitting field, including the base field in the split case.",
+      "quantifiers": "For each witness polynomial its splitting field over the rationals is determined up to isomorphism over that base.",
+      "scope_and_credit": "Morgan’s Section 2 and the 2026 preprint’s introduction both define the group via the whole splitting field over the rational numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex graph covers the trivial group. Proposition 3.1 identifies an equivalent connected realization for the nonempty graphs.",
+      "clause": "whole-galois-realization",
+      "conclusion": "The final conjunct asserts an isomorphism to the arbitrary input group. This gives the affirmative realization statement and the isomorphism can be inverted.",
+      "definitions": "A multiplicative equivalence is a group isomorphism. Nonempty asks for existence of the isomorphism as a proposition.",
+      "dependencies": "Mathlib supplies the polynomial Galois group and the multiplicative equivalence used to express the conclusion.",
+      "hypotheses": "The group on the source side of the isomorphism comes from the whole rational chromatic polynomial constrained by the count.",
+      "nonvacuity": "The existential witnesses depend on the input finite group. A realization for selected groups discharges only the corresponding instances.",
+      "quantifiers": "The same witnesses must satisfy the coloring count and the group isomorphism for each arbitrary input group.",
+      "scope_and_credit": "The explicit universal conjecture is credited to Cameron and Morgan in the preprint. Its proved family results have their own restricted quantifiers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf6ad812828b3e0ecfa8ab902d1adb8ed7878353cc9811a9a4ec6d8ba116cddc",
+  "repository": "lean4human/L4H-20261211-024923-F6FC-ChromaticInverseGaloisConjecture",
+  "reviewer_operation": "site-review-3ahTvZpJhFNmupAY2L7s_VbuZMY0YdH8TJDXPusUfsQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchors exhaust the frozen proposition. They cover the universally quantified finite group, existential graph and polynomial, proper coloring predicate, integer evaluation at every positive color count, splitting-field Galois group of the whole polynomial over the rationals, and the final group isomorphism. The finite-group scope matches Section 1 of the 2026 preprint. The credit records the wording and proposer in Morgan’s original Problem 3 and the attribution for the explicit formulation in the preprint. Graph size and group order are unbounded. The same polynomial satisfies both conjuncts, and Proposition 3.1 accounts for the equivalent connected realization formulation.",
+  "source_digest": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782",
+  "target_id": "proposition"
+}

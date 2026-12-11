@@ -24,6 +24,30 @@
           "value": "这一猜想询问，在多项式由有限简单图的正常着色计数确定的条件下，任意有限群能否仍然作为其伽罗瓦群出现。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-vertex graph realizes the trivial group. The empty graph is allowed by the finite simple graph definition and has constant chromatic polynomial one. The connected formulation includes the trivial group using a one-vertex graph.",
+        "correspondence": {
+          "conclusion": "For every input group there is a graph whose entire chromatic polynomial has splitting-field Galois group over the rational numbers isomorphic to that input group.",
+          "correspondence": "Numbered vertices and colors give the same coloring counts as the paper’s label sets. The integer counting polynomial is mapped to the rationals. Its polynomial Galois group and a multiplicative equivalence express the splitting-field group and the desired isomorphism.",
+          "definitions": "A proper coloring assigns different colors to adjacent vertices. The integer chromatic polynomial gives the number of such maps at each positive integer. Its Galois group consists of the automorphisms of its splitting field that fix the rational numbers.",
+          "hypotheses": "The input is an arbitrary finite group. The witness is a finite simple graph, and the polynomial must meet the coloring count at every positive natural number.",
+          "reviewer": "site-review-3ahTvZpJhFNmupAY2L7s_VbuZMY0YdH8TJDXPusUfsQ",
+          "scope": "The target formalizes the affirmative answer for the explicit finite-group formulation of 2026. Morgan records the earlier wording “For every Galois group”. Proposition 3.1 relates the finite simple graph and connected graph formulations.",
+          "source_statement": "Morgan’s 2012 Problem 3 records the original question and names Cameron. Section 1, pages 2 and 3, of the 2026 preprint explicitly asks about all finite groups for chromatic polynomials of finite simple graphs and credits Cameron and Morgan."
+        },
+        "dependencies": "Mathlib supplies finite groups, simple graphs, finite cardinality, integer polynomial evaluation, the coefficient map to the rationals and the polynomial Galois group. Proposition 3.1 compares formulations.",
+        "domains": "The group input ranges over finite groups. The witnesses use a finite vertex index type and an integer polynomial, with a finite color index type and rational base field used for the two conditions.",
+        "evidence": {
+          "audit_sha256": "b94341c2e5d9b8b4f8f4b35879a7c9396c9ec9a41e894afa0bf01ffa14c86fdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf6ad812828b3e0ecfa8ab902d1adb8ed7878353cc9811a9a4ec6d8ba116cddc"
+        },
+        "nonvacuity": "At any positive color count at least as large as the number of vertices, an injective coloring exists. Thus the witness polynomial is nonzero. Its values at all positive integers determine it uniquely.",
+        "preparer": "site-publication-2ead9d2771fccdb05a3093ecef87b6381933ad00",
+        "reviewer": "site-review-3ahTvZpJhFNmupAY2L7s_VbuZMY0YdH8TJDXPusUfsQ",
+        "source_sha256": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782",
+        "target_digest": "27a1642a540d5a43d8776c4a0b6dc6a892ab8203b9c04d1b93e70b9dd59bd2b1"
+      },
       "source": {
         "authors": [
           "P. J. Cameron"
@@ -34,7 +58,7 @@
         "revision": "2ead9d2771fccdb05a3093ecef87b6381933ad00",
         "sha256": "22f68b5db78576adaca5a5522d4a49eeeda9a336604dc222fbce0c6f0d9eb782"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27a1642a540d5a43d8776c4a0b6dc6a892ab8203b9c04d1b93e70b9dd59bd2b1"
     }
   }
