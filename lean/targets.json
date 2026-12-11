@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024923-F6FC-ChromaticInverseGaloisConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite group $\\Gamma$ occur as the Galois group over $\\mathbb{Q}$ of the chromatic polynomial $P_G(X)$ of some finite simple graph $G$? In other words, for every such $\\Gamma$, is there a graph $G$ with $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\Gamma$?",
+          "title": "The chromatic inverse Galois conjecture",
+          "value": "The conjecture asks whether imposing the proper-coloring count of a finite simple graph still permits every finite group as the Galois group of the resulting polynomial."
+        },
+        "zh": {
+          "statement": "对每个有限群 $\\Gamma$，是否都存在一个有限简单图 $G$，使其色多项式 $P_G(X)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于 $\\Gamma$？也就是说，是否总能选取 $G$ 使得 $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\Gamma$？",
+          "title": "色多项式的逆伽罗瓦猜想",
+          "value": "这一猜想询问，在多项式由有限简单图的正常着色计数确定的条件下，任意有限群能否仍然作为其伽罗瓦群出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "P. J. Cameron",
+          "K. Morgan"
+        ],
+        "locator": "Problem 3 in Morgan’s article, as cited in Section 1 on page 2 of Cosme-Álvarez and Zenteno’s preprint. The following page states the universal conjecture explicitly and attributes it to Cameron and Morgan.",
+        "path": "README.md",
+        "prior_credit": "K. Morgan published the question as Problem 3 in 2012. Cosme-Álvarez and Zenteno credit P. J. Cameron and K. Morgan with the conjecture.",
+        "revision": "0329da2316f24f5bb144efcff649c47c00f8eb5b",
+        "sha256": "313f2918a08bc47696e7e6b3076c94815a64f791a86e65830e0bc9336c63afbe"
+      },
+      "state": "preparing",
+      "target_digest": "27a1642a540d5a43d8776c4a0b6dc6a892ab8203b9c04d1b93e70b9dd59bd2b1"
+    }
+  }
 }
